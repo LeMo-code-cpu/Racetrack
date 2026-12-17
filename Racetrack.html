@@ -1,0 +1,271 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Racetrack · Vektorwerkstatt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ee;color:#153637;font:16px/1.45 system-ui,-apple-system,sans-serif}header,nav,.row,.tools,.between,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#103634;padding:13px max(3%,(100% - 1420px)/2);color:white;justify-content:space-between}strong.logo{font:italic 950 24px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:6px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d5dfd9;padding:10px 14px;border-radius:12px;min-height:44px;font-weight:650;cursor:pointer;touch-action:manipulation;max-width:100%}button:active{transform:translateY(1px)}button:hover{border-color:#008573}button:disabled{opacity:.42;cursor:default}nav button,header button{background:transparent;color:#d4e5e1;border:1px solid transparent;font-size:15px}nav button.on{background:#295350;color:#cefa87}header button:last-child{white-space:nowrap}main{max-width:1480px;padding:0 3% 24px;margin:auto}.between{justify-content:space-between;margin:18px 0 14px}h1,h2,h3,p{margin:0 0 12px}h1,h2{letter-spacing:-.8px;line-height:1.15}h1{font-size:clamp(23px,2.4vw,36px);margin:0}h2{font-size:25px}small,.sub,footer{color:#59716e;font-size:14px}.tag{font-weight:800;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#08735e;margin-bottom:8px}.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,27vw,350px);gap:18px;align-items:start}article,aside,dialog{background:white;border-radius:20px;box-shadow:0 3px 12px #163a3010;border:1px solid #dce3db;overflow:hidden}aside{padding:21px;max-height:none}#board{display:block;width:100%;height:auto;max-height:calc(100vh - 205px);aspect-ratio:26/18;min-height:300px;background:#dfead5;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}article .row{padding:10px 14px;justify-content:space-between}.tools{gap:7px;margin:10px 0}.tools button,article button{padding:8px 11px;font-size:14px}.prime,.sel{background:#086a5a;color:white;border-color:#086a5a}.go{background:#d4f78e;border-color:#c5e87d;color:#193e31}.full{display:block;width:100%;margin-top:10px}.note,.warn{font-size:15px;border-radius:12px;background:#eaf5ee;padding:13px;margin:12px 0}.warn{background:#fff0d9;color:#80410d}hr{border:none;border-top:1px solid #dce5df;margin:16px 0}.progress{display:flex;gap:5px;margin:4px 0 20px}.progress i{height:6px;border-radius:8px;flex:1;background:#e2eae4}.progress i.done{background:#0b806d}.progress i.now{background:#f58148}.pill{display:inline-block;background:#edf3ee;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700}.vec{display:inline-grid;text-align:center;line-height:1.15;border:solid currentColor;border-width:0 2px;padding:2px 8px;border-radius:40%;vertical-align:middle;font-weight:650;font-variant-numeric:tabular-nums}dialog{padding:24px;width:min(490px,92vw);max-height:88vh;overflow:auto;color:inherit}dialog::backdrop{background:#102e2db3}.choice{width:100%;text-align:left;margin:3px 0}.num{display:inline-block;width:32px;color:#0c7968}.sel .num{color:#cffb91}input{width:100%;margin-bottom:8px}label{font-size:14px;font-weight:650}footer{justify-content:space-between;margin-top:12px}footer button{font-size:14px;background:none;border:none;padding:6px}svg text{font-family:system-ui;pointer-events:none}.mini{font-size:14px}.color{height:12px;width:12px;display:inline-block;background:var(--c);border-radius:50%}summary{cursor:pointer;padding:9px 0;font-weight:600}details{font-size:14px}button:focus-visible{outline:3px solid orange}input[type=range]{padding:0;accent-color:#086a5a}
+@media(max-width:950px){header{gap:4px;padding:9px 2%}header button,nav button{padding:7px}main{padding:0 2%}.layout{gap:10px;grid-template-columns:minmax(0,1fr) 260px}aside{padding:16px;font-size:15px}h2{font-size:22px}}@media(max-width:740px){.layout{display:flex;flex-direction:column}article,aside{width:100%}nav{order:3;justify-content:center;width:100%;gap:2px}.between{margin:10px 0}#board{min-height:0}h1{font-size:21px}header strong.logo{font-size:21px}nav button{font-size:14px}}
+.success{padding:14px;background:#e4f6df;border-left:5px solid #148052;border-radius:12px}.success b{color:#0a6642}.success p{margin:8px 0 0}.tip{background:#f2f6f1;border-radius:10px;padding:3px 12px 8px;margin:12px 0}.tip summary{color:#176550}#preview{text-align:center}.between button{font-size:14px}
+.reveal{color:#692278;border-color:#c8a9d2;background:#fcf8ff}#answer{margin:8px 0;padding:13px;background:#f8effb;border-radius:12px;color:#52245e;font-size:15px}#answer p{margin:7px 0}.reveal[aria-expanded=true]{background:#692278;color:white}
+</style>
+<header><strong class="logo"><svg width="37" height="30" viewBox="0 0 37 30"><path fill="#cbfa83" d="M1 26 13 4h7L8 26zm11 0L24 4h12L24 26z"/><path fill="#103634" d="m23 9 5 0-3 5h-5zm2 5h5l-3 5h-5z"/></svg>RACETRACK</strong><nav id="nav"></nav><button onclick="rules()">? &nbsp; Spielregeln</button></header>
+<main><div id="top" class="between"></div><div class="layout"><article><svg preserveAspectRatio="xMidYMid meet" id="board" xmlns="http://www.w3.org/2000/svg" aria-label="Interaktives Gitternetz"></svg><div class="row" id="bar"></div></article><aside id="side" aria-live="polite"></aside></div><footer><span id="save"></span><button onclick="resetAsk()">Neue Gruppe · Daten löschen</button></footer></main><dialog id="dlg"></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),B=$('board'),D=$('dlg'),key='racetrack-kiel-v2',colors=['#e85628','#1863bc','#8238aa'],sym=['●','◆','▲'],titles=['Fahrschule','Erstes Rennen','Die fehlende Information','Bewegungen übertragen','Pfeile vergleichen','Funkrunde','Ein einziger Satz','Komponenten','Von Punkt zu Punkt','Ohne Rennstrecke'],modes=['Lernpfad','Freies Rennen','Werkstatt'],names=['Küstenkurs','Dünenpass','Steilkurven'],roads=[[[0,5],[6,5],[13,10],[24,10]],[[0,6],[5,6],[10,11],[14,11],[20,5],[24,5]],[[0,5],[4,5],[9,11],[12,11],[17,4],[20,4],[24,8]]],widths=[3.65,3.05,2.6],clone=x=>JSON.parse(JSON.stringify(x)),add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),eq=(a,b)=>a.every((v,i)=>v===b[i]),last=a=>a[a.length-1],num=x=>String(x).replace('.',','),coord=p=>'('+p.map(num).join(' | ')+')',vec=p=>'<span class="vec"><span>'+num(p[0])+'</span><span>'+num(p[1])+'</span></span>',esc=x=>String(x).replace(/[&<>"']/g,v=>'&#'+v.charCodeAt(0)+';'),btn=(t,c,k='')=>'<button class="'+k+'" onclick="'+c+'">'+t+'</button>',big=(t,c)=>btn(t,c,'prime full'),tag=t=>'<div class="tag">'+t+'</div>',note=t=>'<div class="note">'+t+'</div>',tools=t=>'<div class="tools">'+t+'</div>',row=t=>'<div class="row">'+t+'</div>';
+
+const levels=['leicht','mittel','schwer','mittel','schwer','Profi'];
+const circuits=[
+{title:'Fördering',w:2.3,start:[9,3],path:[[9,3],[17,3],[21,6],[21,10],[18,13],[12,13],[8,10],[4,10],[3,7],[5,3],[9,3]],gates:[[21,8,0,1],[15,13,-1,0],[4,7,0,-1],[9,3,1,0]],laps:1},
+{title:'Hafenkehren',w:1.9,start:[2,3],path:[[0,3],[16,3],[20,5],[19,8],[15,9],[10,7],[5,7],[3,10],[5,13],[11,13],[15,14],[19,13],[25,13]],gates:[[12,3,1,0],[13,8,-1,0],[8,13,1,0],[22,13,1,0]],laps:1},
+{title:'Nordschleife',w:1.75,start:[8,2],path:[[8,2],[18,2],[22,5],[22,11],[19,14],[16,13],[15,8],[12,6],[9,8],[9,12],[6,14],[2,11],[2,7],[5,6],[4,3],[8,2]],gates:[[22,8,0,1],[12,6,-1,0],[2,9,0,-1],[8,2,1,0]],laps:2}
+];
+const circuit=d=>circuits[d-3],startOf=d=>circuit(d)?.start||[2,roads[d][0][1]];
+for(let t of circuits){names.push(t.title);roads.push(t.path);widths.push(t.w)}
+function gateHit(a,b,[x,y,u,v],w){
+ let f=p=>(p[0]-x)*u+(p[1]-y)*v,da=f(a),db=f(b);
+ if(da>=0||db<0)return false;let t=-da/(db-da);return Math.hypot(a[0]+t*(b[0]-a[0])-x,a[1]+t*(b[1]-a[1])-y)<=w+.35
+}
+// Intersect the move with the rounded strip of every section, then check the union.
+function stripSafe(c,a,b){
+ const dot=(v,w)=>v[0]*w[0]+v[1]*w[1],v=sub(b,a),spans=[];
+ for(let j=1;j<c.path.length;j++){
+  const p=c.path[j-1],e=sub(c.path[j],p),u=sub(a,p),q=dot(e,e),f=dot(u,e)/q,g=dot(v,e)/q;
+  let cuts=[0,1,...(g?[-f/g,(1-f)/g].filter(x=>x>0&&x<1):[])].sort((a,b)=>a-b);
+  for(let k=1;k<cuts.length;k++){
+   let l=cuts[k-1],r=cuts[k],m=f+g*(l+r)/2,offset=m<0?0:m>1?1:f,slope=m<0||m>1?0:g;
+   let A=u.map((x,i)=>x-offset*e[i]),V=v.map((x,i)=>x-slope*e[i]);
+   let aa=dot(V,V),bb=dot(A,V),cc=dot(A,A)-c.w*c.w;
+   if(aa<1e-12){if(cc<1e-9)spans.push([l,r]);continue}
+   let disc=bb*bb-aa*cc;if(disc<0)continue;let root=Math.sqrt(disc);
+   l=Math.max(l,(-bb-root)/aa);r=Math.min(r,(-bb+root)/aa);if(l<=r)spans.push([l,r])
+  }
+ }
+ let end=0;for(let [l,r] of spans.sort((x,y)=>x[0]-y[0])){if(l>end+1e-7)return false;end=Math.max(end,r)}return end>=1-1e-7
+}
+function courseArt(d){
+ let c=circuit(d),path=c.path.map(xy).join(' '),h='';
+ for(let [k,col] of [[11,'#385d51'],[8,'white'],[7,'#ef6a45'],[-6,'#f7f5eb']])h+='<polyline points="'+path+'" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="'+col+'" stroke-width="'+(64*c.w+k)+'" '+(k===7?'stroke-dasharray="19 19"':'')+'/>';
+ let w=c.w*32;
+ c.gates.forEach(([x,y,u,v],i)=>{
+ let finish=i===3;
+ h+='<g transform="translate('+xy([x,y])+') rotate('+Math.atan2(-v,u)*180/Math.PI+')"><rect x="-7" y="'+(-w+4)+'" width="14" height="'+(2*w-8)+'" fill="'+(finish?'url(#flag)':'#83c5ab')+'" opacity=".86"/><path d="M17 -12 29 0 17 12" fill="none" stroke="#226958" stroke-width="5"/></g>';
+ let lab=finish?(d===4?'ZIEL':'START / ZIEL'):String(i+1);
+ h+='<g transform="translate('+xy([x+v*(c.w+.4)+(finish&&d===5?3:0),y-u*(c.w+.4)*(y>11?-1:1)])+')"><rect x="'+(finish?-49:-14)+'" y="-13" width="'+(finish?98:28)+'" height="26" rx="8" fill="#18493f"/>'+txt([0,15.85],lab,'white',13)+'</g>'
+ });return h
+}
+function initial(){return {m:0,l:0,t:0,done:[],r:null,f:null,school:null,archive:[],tasks:{},prefs:{n:2,d:0,nicks:['Blitz','Komet','Echo']}}}
+let s=initial(),msg='',hint=0,drag=null,scene,view,work,arrows,axes,track,gridStep=1,tool='',pending=null,boardHTML='',memory=true;
+try{s=JSON.parse(localStorage.getItem(key))||initial()}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{memory=false}$('save').textContent=memory?'Nur auf diesem Gerät gespeichert':'Speicher gesperrt · Fortschritt nur bis zum Schließen'}
+function popup(html){D.innerHTML=html+btn('Schließen','D.close()','full');if(!D.open)D.showModal()}
+function resetAsk(){popup('<h2>Neu starten?</h2>Alle Spielnamen, Rennen und Lernstände dieser App auf diesem Gerät werden gelöscht.'+big('Gruppe zurücksetzen','s=initial();D.close();clearUI();render()'))}
+function clearUI(){msg='';hint=0;drag=null;pending=null;tool=''}
+function mode(m){s.m=m;clearUI();render()}
+function gotoL(i){D.close();s.l=i;mode(0)}
+function next(){if(!s.done.includes(s.l))s.done.push(s.l);if(s.l===9){save();popup('<h2>Transfer abgeschlossen</h2>Vergleicht eure Erklärung im Kurs. Eure Ergebnisse könnt ihr im Lernpfad erneut öffnen.'+big('Zum Lernpfad','pathMenu()'))}else gotoL(s.l+1)}
+function pathMenu(){popup('<h2>Euer Lernpfad</h2><p>Ihr könnt jede Station direkt öffnen. Haltet eure Ideen auf Papier fest.</p>'+titles.map((t,i)=>btn('<span class="num">'+(i+1)+'</span>'+t+(s.done.includes(i)?' ✓':''),'gotoL('+i+')','choice '+(i===s.l?'sel':''))).join(''))}
+function rules(){popup('<h2>So fahrt ihr</h2><p><b>1 · Anfahren</b><br>Tippt auf einen der acht Nachbarpunkte oder bleibt stehen.</p><p><b>2 · Hauptpunkt suchen</b><br>Wiederholt den letzten Zug gedanklich ab eurem neuen Standort. Tippt auf den Punkt, an dem ihr landen würdet. Er darf im Gras liegen.</p><p><b>3 · Ziel wählen</b><br>Fahrt zum Hauptpunkt oder einem seiner acht Nachbarn. Ihr fahrt direkt vom Auto zum Ziel. Berühren des Randes ist erlaubt.</p><p><b>4 · Zurück aufs Feld</b><br>Auch im Gras bleibt dein Auto am gewählten Ziel. Sobald ein Teil des Zuges die Bahn verlässt, musst du im Schritttempo zum goldenen Ring zurück. Wähle pro Zug einen grünen Nachbarpunkt näher am Ring. Ab dort gilt wieder deine letzte Bewegung. Das gilt auch beim Schneiden einer Kurve.</p><p><b>5 · Zieleinlauf</b><br>Fahre nach rechts über die Ziellinie oder genau darauf. Auf Kursen mit Toren passierst du vorher 1, 2 und 3 in der markierten Richtung. Auf der Nordschleife fahrt ihr zwei Runden. Alle dürfen sich kreuzen.Alle beenden die Runde. Bei gleicher Zugzahl teilt ihr den Sieg.</p>')}
+function race(d,n,nicks){return {d,i:0,round:1,end:false,ps:Array.from({length:n},(_,j)=>({name:nicks[j],gate:0,p:add(startOf(d),[0,n===1?0:[-1,1,0][j]]),v:[0,0],moves:[],won:false})),log:[],ready:false}}
+function center(d,x){let r=roads[d],j=r.findIndex(a=>a[0]>=x);if(j<=0)return r[j===0?0:r.length-1][1];let [a,b]=r[j-1],[c,e]=r[j];return b+(x-a)*(e-b)/(c-a)}
+function safe(d,a,b){if(circuit(d))return stripSafe(circuit(d),a,b);let inside=p=>p[0]>=0&&Math.abs(center(d,p[0])-p[1])<=widths[d]+1e-8;if(!inside(a)||!inside(b))return false;
+return roads[d].every(([x])=>(x-a[0])*(x-b[0])>=0||inside([x,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])]))}
+
+function step(r,b){
+ let i=r.i,p=r.ps[i],a=p.p,c=circuit(r.d),back=p.back,off=!back&&!safe(r.d,a,b),move={a,b,i,round:r.round,old:p.v,off,recovery:!!back};
+ p.moves.push(move);r.log.push(move);p.v=sub(b,a);p.p=b;
+ if(off)p.back=a;
+ else if(back){if(eq(back,b))p.back=null}
+ else if(c){let gate=c.gates[p.gate%4];if(gateHit(a,b,gate,c.w))p.gate++;p.won=p.gate===4*c.laps}
+ else p.won=a[0]<22&&b[0]>=22;
+ r.ready=false;
+ if(++r.i===r.ps.length){r.i=0;if(r.ps.some(x=>x.won))r.end=true;else r.round++}
+ return move
+}
+function rescueTargets(p){let dist=q=>Math.max(...sub(q,p.back).map(Math.abs));return neighbors(p.p).filter(q=>dist(q)<dist(p.p))}
+function routePreview(){let d=+$('route').value;let old=view;let oldBox=B.getAttribute('viewBox'),bg=B.style.background;
+ $('preview').innerHTML='<svg viewBox="-32 -32 832 576" style="display:block;width:100%;height:155px;background:#c3dcae;border-radius:12px;margin:9px auto">'+field(d)+car(startOf(d),0)+'</svg><small>'+['Breite Übungsstrecke','Zwei Richtungswechsel','Steile Schikane','Eine Runde mit drei Toren','Zwei enge Kehren und drei Tore','Zwei Runden mit je drei Toren'][d]+'</small>';view=old;B.setAttribute('viewBox',oldBox);B.style.background=bg}
+function setup(){let p=s.prefs;popup('<h2>Rennen einrichten</h2><p>Gebt euch Fantasienamen. Jede Person fährt ihr eigenes Auto.</p><label>Teamgröße <select id="count" onchange="$(\'third\').hidden=this.value==2"><option value="2">2 Autos</option><option value="3" '+(p.n===3?'selected':'')+'>3 Autos</option></select></label><hr>'+p.nicks.map((v,i)=>'<label '+(i===2?'id="third" '+(p.n===2?'hidden':''):'')+'><span style="color:'+colors[i]+'">'+sym[i]+'</span> Auto '+(i+1)+'<input id="n'+i+'" maxlength="14" value="'+esc(v)+'"></label>').join('')+'<label>Strecke <select id="route" onchange="routePreview()">'+names.map((n,i)=>'<option value="'+i+'" '+(i===p.d?'selected':'')+'>'+n+' · '+levels[i]+'</option>').join('')+'</select></label><div id="preview"></div>'+big('Rennen starten','startRace()'));routePreview()}
+function startRace(){let p=s.prefs;p.n=+$('count').value;p.d=+$('route').value;p.nicks=p.nicks.map((_,i)=>$('n'+i).value.trim()||'Auto '+(i+1));let k=s.m===1?'f':'r';if(s[k]?.log.length)s.archive.unshift(s[k]);s.archive=s.archive.slice(0,6);if(s.tasks[10])s.tasks[10].rep=null;s[k]=race(p.d,p.n,p.nicks);D.close();clearUI();render()}
+
+const X=x=>x*32,Y=y=>(16-y)*32,xy=p=>X(p[0])+','+Y(p[1]),line=(a,b,c,w=3,more='')=>'<line x1="'+X(a[0])+'" y1="'+Y(a[1])+'" x2="'+X(b[0])+'" y2="'+Y(b[1])+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+more+'/>',dot=(p,c,r=5,f='white',w=2)=>'<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>',txt=(p,t,c='#173f3b',size=14)=>'<text x="'+X(p[0])+'" y="'+Y(p[1])+'" fill="'+c+'" text-anchor="middle" font-weight="750" font-size="'+size+'">'+t+'</text>';
+function arrow(a,b,c,show=true,w=4){let t=Math.atan2(a[1]-b[1],b[0]-a[0])*180/Math.PI;return eq(a,b)?dot(a,c,8,'none',3):line(a,b,c,w)+dot(a,c,4,c)+(show?'<path transform="translate('+xy(b)+') rotate('+t+')" d="M2 0 -13 -7 -10 0 -13 7Z" fill="'+c+'"/>':dot(b,c,4,c))}
+function car(p,i,v=[1,0],active=true){let a=Math.atan2(-v[1],v[0])*180/Math.PI;return '<g transform="translate('+xy(p)+')"><circle r="19" fill="white" opacity=".8"/>'+(active?'<circle r="20" fill="none" stroke="'+colors[i]+'" stroke-width="2.5"/>':'')+'<g transform="rotate('+a+')"><path fill="#142d32" d="M-13 -10h7v20h-7zM6 -10h6v20H6z"/><rect x="-15" y="-8" width="31" height="16" rx="5" fill="'+colors[i]+'" stroke="#122d35" stroke-width="1.5"/><path fill="#1e3c48" d="M-7-6H6L9-4v8L6 6H-7Z"/><rect x="-5" y="-6" width="9" height="12" rx="2" fill="'+colors[i]+'"/><path stroke="#fff6bb" stroke-width="3" d="M14-6v4m0 4v4"/><path stroke="#293a3e" stroke-width="3" d="M-15-9V9"/></g>'+txt([0,15.87],sym[i],'white',9)+'</g>'}
+function field(d,ax=false,ext=[0,24,0,16],plain=false){
+let [l,r,b,t]=ext;l=Math.min(-1,l-1);r=Math.max(plain?12:25,r+1);b=Math.min(-1,b-1);t=Math.max(plain?9:17,t+1);view=[l,r,b,t];B.setAttribute('viewBox',[X(l),Y(t),32*(r-l),32*(t-b)].join(' '));B.style.background=d==null?'#f8faf6':'#c3dcae';
+let h='<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#688884" stroke-width="1.15" opacity=".56" fill="none"/><circle r="2.6" fill="#71918b"/></pattern><pattern id="flag" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="white"/><path d="M0 0h8v8H0zM8 8h8v8H8z" fill="#193634"/></pattern><pattern id="grass" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M7 11l-2-5m3 5 3-4m20 27-1-3m3 3 2-4" stroke="#659c6d" opacity=".38" stroke-width="2"/></pattern></defs>';
+let rect=' x="'+X(l)+'" y="'+Y(t)+'" width="'+32*(r-l)+'" height="'+32*(t-b)+'"';
+if(circuit(d)){h+='<rect '+rect+' fill="url(#grass)"/>'+courseArt(d)}else if(d!=null){let w=widths[d],rd=[...roads[d],[r,center(d,r)]],edge=k=>rd.map(([x,y])=>xy([x,y+k*w]));h+='<rect '+rect+' fill="url(#grass)"/>';
+for(let j=0;j<38;j++){let x=((j*97+j*j*13)%239)/10,y=((j*61+j*j*23)%157)/10;if(Math.abs(y-center(d,x))<w+1.15)continue;let z=10+j%10;h+='<g transform="translate('+xy([x,y])+')"><circle cx="4" cy="6" r="'+z+'" fill="#284c3830"/><circle r="'+z+'" fill="#458563"/><circle cy="-4" cx="-2" r="'+z*.86+'" fill="'+['#76aa69','#62a27c','#92bb62'][j%3]+'"/><circle r="4" cx="-6" cy="-7" fill="#c6e49e" opacity=".57"/></g>'}
+h+='<polygon points="'+edge(1).concat(edge(-1).reverse()).join(' ')+'" fill="#f3f2e9"/>';for(let k of [-1,1])for(let [stroke,width,dash] of [['#49695d',13,0],['white',10,0],['#ec704b',10,22]])h+='<polyline points="'+edge(k).join(' ')+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round" '+(dash?'stroke-dasharray="22 22"':'')+'/>';
+h+=line([0,center(d,0)-w],[0,center(d,0)+w],'#567464',7);
+for(let x of [2,22]){let y=center(d,x);h+='<rect x="'+(X(x)-8)+'" y="'+Y(y+w-.2)+'" width="16" height="'+64*(w-.2)+'" fill="url(#flag)" opacity="'+(x===2?.35:1)+'"/><g transform="translate('+xy([x,y+w+.67])+')"><rect x="-36" y="-13" width="72" height="26" rx="7" fill="#153b35"/>'+txt([0,15.86],x===2?'START':'ZIEL','#fff',13)+'</g>'}}
+h+='<rect '+rect+' fill="url(#grid)" opacity="'+(d==null?1:.75)+'"/>';
+if(ax){h+=arrow([l,0],[r-.25,0],'#305654',true,2)+arrow([0,b],[0,t-.25],'#305654',true,2)+txt([r-.5,.48],'x')+txt([.55,t-.55],'y');for(let i=l+1;i<r;i++)h+=txt([i,-.54],i);for(let i=b+1;i<t;i++)if(i)h+=txt([-.5,i+.12],i)}
+return h}
+function neighbors(h){let a=[];for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)a.push(add(h,[x,y]));return a}
+function showRace(r,guide=false){let p=r.ps[r.i],a=p.p,h=p.back?a:add(a,p.v),first=eq(p.v,[0,0]),choose=!!p.back||r.ready||first,k=s.t,lesson=guide&&k<3;
+
+let pts=[h,...r.ps.flatMap(q=>[q.p,q.back||q.p])],xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);
+let html=field(r.d,false,[Math.min(0,...xs.map(x=>x-1)),Math.max(24,...xs.map(x=>x+1)),Math.min(0,...ys.map(y=>y-1)),Math.max(16,...ys.map(y=>y+1))]);for(let x of r.log)if(!x.crash)html+=arrow(x.a,x.b,colors[x.i],!!r.arr,3.8);
+if(!r.end&&!r.feedback&&choose&&!lessonOnly()){for(let b of (p.back?rescueTargets(p):neighbors(h)))html+=dot(b,'#006952',9,eq(b,h)?'#145f54':'#f9ffec',2.5)}
+function lessonOnly(){return guide&&k===1}
+if(!choose&&hint>=3)html+=line(last(p.moves).a,[a[0],last(p.moves).a[1]],'#007063',3,'stroke-dasharray="5 6"')+line([a[0],last(p.moves).a[1]],a,'#007063',3,'stroke-dasharray="5 6"');
+if(!choose&&hint>=4)html+=line(a,h,'#095c50',3,'stroke-dasharray="6 5"')+dot(h,'#095c50',11,'none');
+
+if(p.back)html+=dot(p.back,'#63400e',17,'none',6)+dot(p.back,'#ffc125',17,'none',4);
+if(guide&&k===3&&(!r.feedback||r.feedback.mark))html+=line([11,6],[11,8],'#087361',6,'stroke-dasharray="6 6"')+txt([11,8.5],'TOR');
+if(guide&&r.feedback){
+ let f=r.feedback,x=last(r.log);
+ if(f.mark)html+=line(a,h,'#046951',4,'stroke-dasharray="7 6"')+dot(h,'#0c604a',12,'#c9ff80',4);
+ else if(x){html+=line(x.a,x.b,'#0e795a',5)+dot(x.a,'#075c49',6,'white');if(k===2)html+=dot(add(x.a,x.old),'#0a6a55',9,'#c6f88b',3)}
+}
+r.ps.forEach((v,i)=>{if(i!==r.i)html+=car(v.p,i,v.v,false)});html+=car(a,r.i,p.v);
+B.innerHTML=html;scene={race:r,guide,h,choose};
+let prompt=choose?(first?'Tippe auf einen der acht Nachbarpunkte. Du kannst auch auf dem Startpunkt stehen bleiben.':'Fahre zum Hauptpunkt oder zu einem seiner acht Nachbarn. Dein Auto fährt direkt zum gewählten Punkt.'):'Wo landest du, wenn du den letzten Zug unverändert wiederholst? Tippe selbst auf diesen Punkt.';
+if(guide&&k===0)prompt='Tippe auf einen der acht grünen Punkte, um loszufahren. Ein Tipp auf dein Auto lässt es stehen bleiben.';
+if(guide&&k===1)prompt='Schau auf die orange Strecke. Du bist zwei Kästchen nach rechts und eines nach oben gefahren. Wiederhole das ab dem Auto. Wo landest du?';
+if(guide&&k===2&&!choose)prompt='Jetzt kamst du von rechts oben. Zähle erst nach links, dann nach unten. Tippe auf den Hauptpunkt.';
+let heads=['Losfahren','Genauso weiter','Bewegung ändern','Die Kurve nehmen','Generalprobe'],side=guide?tag('Fahrschule · '+(k+1)+' / 5')+'<div class="progress">'+heads.map((_,j)=>'<i class="'+(j<k?'done':j===k?'now':'')+'"></i>').join('')+'</div><h2>'+heads[k]+'</h2>':tag('Runde '+r.round+' · '+names[r.d])+'<h2 style="color:'+colors[r.i]+'">'+sym[r.i]+' '+esc(p.name)+'</h2>';
+
+if(p.back)prompt='Zurück zum goldenen Ring. Tippe auf einen grünen Nachbarpunkt. Im Gras fährst du immer nur ein Kästchen.';
+if(guide&&k===2&&choose)prompt='Tippe auf einen hellen Nachbarpunkt. Der dunkle Punkt ist der Hauptpunkt.';
+if(guide&&k===3&&!p.back)prompt=choose?'Wähle einen Punkt auf dem grünen Tor.':'Wo landest du, wenn du den letzten Zug wiederholst? Tippe zuerst dorthin.';
+if(!guide&&circuit(r.d)&&!r.end){let c=circuit(r.d);side+=note((c.laps>1?'Rennrunde '+(1+Math.floor(p.gate/4))+' / '+c.laps+' · ':'')+'Nächstes Ziel <b>'+(p.gate%4===3?'Ziellinie':'Tor '+(1+p.gate%4))+'</b><br><small>Durchfahrt in Richtung des grünen Winkels.</small>')}
+if(guide&&r.feedback){
+ let f=r.feedback;side+= '<div class="success"><b>✓ '+(f.mark?'Hauptpunkt gefunden':k===4?'Ziel erreicht':'Richtig gemacht')+'</b><p>'+f.text+'</p></div>'+big(f.mark&&k!==1?'Zielpunkt wählen':k===4?'Zum ersten Rennen':f.done?'Nächste Aufgabe →':'Nächster Zug →','continueGuide()')+btn('Diese Aufgabe wiederholen','restartSchool()','full')
+}else if(r.end){side+=note(guide?'Ziel erreicht! Jetzt könnt ihr gegeneinander antreten.':'Im Ziel mit '+r.round+' Zügen<br><b>'+r.ps.filter(x=>x.won).map(x=>esc(x.name)).join(' & ')+'</b>')+(guide?big('Zum ersten Rennen','next()'):big('Revanche','setup()')+btn('Züge untersuchen','openReplay()','full')+(s.m===0?big('Weiter zur Untersuchung','next()'):''))}
+else{side+=(guide&&k>=3?'<p class="mini">'+(k===3?'Ein Zug genügt. Fahre durch das grüne Tor.':'Fahre die ganze Strecke bis ins Ziel.')+'</p>':'')+'<p>'+prompt+'</p>'+(msg?'<div class="warn">'+msg+'</div>':'');
+if(!choose)side+=btn('Tipp '+(hint?hint+' / 4':'anfordern'),'helpRace()','full')+(hint?note(['','Betrachte nur die letzte Strecke deiner Farbe.','Zähle die Kästchen waagerecht und senkrecht. Behalte beide Richtungen bei.','Die gestrichelten Linien zerlegen deinen letzten Zug. Übertrage beide Schritte.','Die gestrichelte Verlängerung zeigt die Wiederholung. Tippe auf ihr Ende.'][hint]):'');
+if(!guide&&s.m===1)side+=btn(r.arr?'Strecken zeigen':'Pfeile zeigen','s.f.arr=!s.f.arr;render()','full');if(!guide){side+='<hr>'+r.ps.map((q,j)=>'<p class="mini" style="color:'+colors[j]+'"><b>'+sym[j]+' '+esc(q.name)+'</b> · '+q.moves.length+' Züge '+(q.won?'🏁':j===r.i?' · am Zug':'')+'</p>').join('')+(r.ps.some(q=>q.won)?note('Letzte Runde! Ihr habt gleich viele Züge.'): '')}}
+$('side').innerHTML=side;$('bar').innerHTML='<span class="sub">'+(guide?'Zum Üben · '+names[r.d]:'● Standort · '+(choose?'Grüne Punkte zur Wahl':'Bewegung wiederholen'))+'</span>'+ (guide?btn('↻ Aufgabe neu','restartSchool()'):btn('Rennen einrichten','setup()'))}
+function helpRace(){hint=hint%4+1;render()}
+function restartSchool(){s.school=null;clearUI();render()}
+function tutorial(){if(!s.school){let r=s.school=race(0,1,['Solo']),k=s.t;if(k>0&&k<4){let a=[[0,0],[2,4],[12,10],[5,3]][k],b=[[0,0],[4,5],[10,9],[8,5]][k];r.ps[0].p=a;step(r,b)}}showRace(s.school,true)}
+function raceTap(b){let {race:r,guide:g,h,choose}=scene;if(r.end||r.feedback)return;msg='';
+if(!choose){if(!eq(h,b)){msg='Überprüfe noch einmal die letzte Bewegung. Bei Bedarf hilft dir ein Tipp.';return render()}hint=0;r.ready=true;if(g)return showResult(s.t>1?'Die gestrichelte Strecke zeigt, wie es ohne Änderung weiterginge. Entscheide gleich, wo du wirklich hinfährst.':'Die gestrichelte Strecke wiederholt deinen letzten Zug. Der grüne Punkt heißt <b>Hauptpunkt</b>. Hier würdest du bei unveränderter Bewegung landen.',s.t===1,true);msg='Hauptpunkt gefunden. Jetzt kannst du deine Bewegung ändern.';return render()}
+if(!neighbors(h).some(a=>eq(a,b))){msg='Wähle einen markierten Punkt.';return render()}
+if(g&&s.t===0&&eq(b,h)){msg='Du stehst noch. Probiere einen der acht Nachbarpunkte.';return render()}
+if(g&&s.t===2&&eq(b,h)){msg='Probiere diesmal einen Nachbarpunkt des Hauptpunktes.';return render()}
+
+let player=r.ps[r.i];
+if(player.back&&!rescueTargets(player).some(q=>eq(q,b))){msg='Wähle einen grünen Punkt näher am goldenen Ring.';return render()}
+if(g&&s.t===3&&(b[0]!==11||b[1]<6||b[1]>8)){msg='Suche einen hellen Punkt auf der grünen Linie.';return render()}
+let x=step(r,b);hint=0;
+if(x.off)msg=esc(player.name)+' ist von der Bahn abgekommen. Beim nächsten Zug geht es zum goldenen Ring zurück.';
+if(g&&!player.back){
+ let [u,v]=sub(b,x.a),words=[u?Math.abs(u)+' nach '+(u>0?'rechts':'links'):'',v?Math.abs(v)+' nach '+(v>0?'oben':'unten'):''].filter(Boolean).join(' und ');
+ return showResult([ 'Du hast einen Nachbarpunkt erreicht. Die grüne Strecke zeigt deinen ersten Zug.', '', 'Du hast neben dem Hauptpunkt gewählt. Der grüne Strich zeigt den direkten Weg vom Startpunkt zum neuen Ziel.', 'Du hast das Tor erreicht. Der letzte Zug zeigt, wie du die Kurve genommen hast.',r.end?'Dein Auto hat die Ziellinie erreicht. Jetzt könnt ihr gegeneinander antreten.':x.recovery?'Zurück auf der Strecke. Wiederhole gleich deinen letzten Schritt.':words?'Dein letzter Zug ging '+words+'. Beginne gleich beim Auto und wiederhole genau diesen Zug.':'Das Auto steht. Wähle gleich einen Nachbarpunkt zum Anfahren.'][s.t],s.t<4||r.end,false)
+}
+render()}
+function showResult(text,done,mark){s.school.feedback={text,done,mark};render()}
+function continueGuide(){let f=s.school.feedback;if(!f)return;if(f.done){if(s.t===4)return next();s.t++;s.school=null}else delete s.school.feedback;clearUI();render()}
+function askReset(){popup('<h2>Station neu starten?</h2><p>Nur „'+titles[s.l]+'“ wird zurückgesetzt. Alle anderen Stationen bleiben erhalten.</p>'+big('Station zurücksetzen','resetStation()'))}
+function resetStation(){D.close();if(s.l===0){s.t=0;s.school=null}else if(s.l===1){if(s.r)s.r=race(s.r.d,s.r.ps.length,s.r.ps.map(q=>q.name));if(s.tasks[10])s.tasks[10].rep=null}else delete s.tasks[s.l];s.done=s.done.filter(j=>j!==s.l);clearUI();render()}
+const L=()=>s.m===2?10:s.l;
+function resetTask(){let i=L(),n=s.tasks[i]?.n||0;delete s.tasks[i];if(i>=7&&i<=9){s.tasks[i]=makeTask(i);s.tasks[i].n=n}clearUI();render()}
+function makeTask(i){let z={items:[],history:[],part:0,n:0,labels:false,dec:false,ax:i>=5,road:i===3||i===5||i===6,half:false,show:true};
+if(i===3){let x=s.r?.log.slice().reverse().find(x=>x.a[0]>=0&&x.a[1]>=0&&x.a[1]<=16&&x.b[1]>=0&&x.b[1]<=16&&x.b[0]>=0&&Math.abs(x.b[1]-x.a[1])<=5&&!x.off&&!x.recovery&&!x.crash&&!eq(x.a,x.b)&&x.b[0]<=23);z.items=[x?[x.a,x.b]:[[3,5],[6,7]]]}
+if(i===4)z.items=[[[2,11],[6,13]],[[10,11],[14,9]],[[18,12],[22,14]],[[5,5],[1,3]],[[11,4],[17,7]],[[18,3],[22,5]],[[4,8],[6,12]]];
+if(i===10)z.items=[[[2,3],[6,6]],[[6,6],[9,5]]];return z}
+function progressStop(t){return '<hr>'+tag('Halt · Notizen')+'<p class="mini">'+t+' Besprecht eure Ideen im Kurs.</p>'+big(s.l===9?'Lernpfad abschließen':'Nach der Besprechung weiter','next()')}
+function commData(){let a=[5,5],b=[16,10],v=[[3,-2],[-3,1],[0,3],[4,0],[-2,-2],[2,1]][(work.n+(L()===6?3:0))%6];return [a,b,v]}
+function commNext(){work.part++;work.items=[];work.history=[];if(work.part===4){let [a,b,v]=commData();work.items=[[a,add(a,v)],[b,work.res]]}if(work.part>4){work.part=0;work.n++;work.res=null}clearUI();render()}
+function switcher(t,k){return btn(t,'toggle(\''+k+'\')',work[k]?'sel':'')}
+function toggle(k){work[k]=!work[k];pending=null;render()}
+function selectTool(t){tool=t;pending=null;render()}
+function undo(){if(scene.mode==='end')work.res=null;else if(pending)pending=null;else if(work.history.length)work.items=work.history.pop();render()}
+function snapshot(){work.history.push(clone(work.items));if(work.history.length>36)work.history.shift()}
+function newEx(){let i=L(),n=work.n;delete s.tasks[i];s.tasks[i]=makeTask(i);s.tasks[i].n=(n+1)%4;clearUI();render()}
+
+function learningTip(i,n){
+ let tips={2:'Markiert jeweils das Ende der Fahrt. Welches Zeichen kennt ihr von Wegweisern, das eine Richtung zeigt?',3:'Zählt für jeden Pfeil die Kästchen vom runden Anfang bis zur Spitze, erst waagerecht, dann senkrecht. Legt zwei Pfeile zur Kontrolle übereinander.',4:'Beginnt mit A und C. Zieht den Anfang von C auf den Anfang von A. Vergleicht jetzt die Spitzen.',5:'Beschreibe zuerst, wie weit es nach links oder rechts geht. Nenne dann die zweite Richtung.',6:'Lies deinen Satz noch einmal. Könnte das andere Team ihn auch von einem anderen Startpunkt ausführen?',7:'Die obere Zahl gibt die Veränderung nach rechts oder links an. Die untere gehört zur senkrechten Richtung. Nutze zur Kontrolle „Zerlegung“.',8:'Gehe von A aus erst waagerecht bis unter oder über B. Zähle anschließend senkrecht. In welche Richtung musst du jeweils gehen?',9:['Wähle drei verschiedene Anfangspunkte. Wiederhole von jedem Punkt aus dieselben Schritte.','Zeichne zwei Bewegungen von verschiedenen Orten und vergleiche die Komponenten.','Probiere zwei Pfeile, die jeweils drei Kästchen lang sind, aber in verschiedene Richtungen zeigen.','Beginne mit einer Ecke. Wiederhole von den beiden anderen Ecken aus genau dieselbe Bewegung.'][n]};
+ return '<details class="tip"><summary>Ich brauche einen Tipp</summary>'+tips[i]+'</details>'
+}
+function anchorFor([a,b]){
+ let v=sub(b,a),points=[[13,10],[5,5],[17,10],[9,7],[20,10],[3,5]];
+ return points.find(p=>{let q=add(p,v);return q[0]>=1&&q[0]<=23&&q[1]>=1&&q[1]<=15&&Math.hypot(...sub(p,a))>4&&Math.hypot(...sub(p,b))>3})||[13,10]
+}
+const corners=[[0,0],[4,0],[1,3]];
+function tri(pts,c){return '<polygon points="'+pts.map(xy).join(' ')+'" fill="'+c+'" fill-opacity=".09" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/>'}
+function answerFor(i,z){
+ let n=z.n,v=z.v,a=z.base,b=z.target,parts=[],text='',fig='',title='Lösung',color='#8a299a';
+ let put=(p,d)=>parts.push([p,add(p,d)]);
+ if(i===4)text='A, C und F gehören zusammen. Legt ihre Anfangspunkte aufeinander. Auch die Spitzen decken sich. B, D, E und G bilden je eine eigene Gruppe. D zeigt zum Beispiel genau entgegengesetzt zu A. Insgesamt sind es fünf Bewegungen.';
+ if(i===5||i===6){let [start,p,d]=commData(),words=[d[0]?Math.abs(d[0])+' Kästchen nach '+(d[0]>0?'rechts':'links'):'',d[1]?Math.abs(d[1])+' Kästchen nach '+(d[1]>0?'oben':'unten'):''].filter(Boolean).join(' und ');text='„Fahre vom Startpunkt aus '+words+'.“<br>Vergleicht eure Formulierung damit. Auch eine andere Wortwahl kann dieselbe Bewegung beschreiben.';title='Beispielsatz';put(p,d)}
+ if(i===7){
+ if(n===0){title='Eine mögliche Zeichnung';text='Gehe von einem beliebigen Anfangspunkt 4 Kästchen nach rechts und 2 nach unten. Beispiel von '+coord(a)+' nach '+coord(b)+'.';put(a,v)}
+ if(n===1){text='Von '+coord(a)+' nach '+coord(b)+' geht es 3 nach links und 5 nach oben. Der Vektor ist '+vec(v)+'.';put(a,v)}
+ if(n===2){text='Der Pfeil zeigt 4 Einheiten nach unten. Die x-Koordinate bleibt gleich. Richtig ist '+vec(v)+'. Das positive Vorzeichen würde nach oben führen.';put(a,v)}
+ if(n===3){let u=[2*v[0],v[1]];text='Aus '+vec(v)+' wird '+vec(u)+'. Beide Spitzen liegen gleich hoch. Die zweite liegt 2,5 Einheiten weiter rechts. Der neue Pfeil ist flacher.';put(a,v);put(a,u)}
+ }
+ if(i===8){let minus=(x,y)=>num(x)+' − '+(y<0?'('+num(y)+')':num(y));text='<b>Endpunkt minus Anfangspunkt</b><p>Δx = '+minus(b[0],a[0])+' = '+num(v[0])+'<br>Δy = '+minus(b[1],a[1])+' = '+num(v[1])+'</p>Die Verschiebung von A nach B ist '+vec(v)+'. Der Pfeil beginnt in A'+coord(a)+' und endet in B'+coord(b)+'.';put(a,v)}
+ if(i===9){title='Eine mögliche Lösung';
+ if(n===0){for(let p of [[-2,2],[4,6],[9,1]])put(p,v);text='Alle drei Pfeile gehen 4 nach rechts und 2 nach unten. Eure Pfeile dürfen an anderen Stellen beginnen.'}
+ if(n===1){put([1,1],[3,2]);put([6,4],[3,2]);text='Ja. Beide Pfeile gehen 3 nach rechts und 2 nach oben. Versetzt man einen Anfang auf den anderen, decken sich auch die Spitzen.'}
+ if(n===2){put([1,1],[3,0]);put([1,1],[0,3]);text='Nein. Beide Pfeile sind 3 Einheiten lang. Einer zeigt nach rechts, der andere nach oben. Sie beschreiben verschiedene Verschiebungen.'}
+ if(n===3){let ends=corners.map(p=>add(p,v));fig=tri(ends,color);for(let p of corners)put(p,v);text='Verschiebe jede Ecke um 2,5 nach rechts und 1,5 nach oben. Verbinde die drei Bildpunkte.<br>'+corners.map((p,j)=>coord(p)+' → '+coord(ends[j])).join('<br>')}
+ }
+ for(let [p,q] of parts)fig+=arrow(p,q,color,true,4).replace('<line','<line stroke-dasharray="8 7"');
+ return {text,title,fig,parts}
+}
+function toggleAnswer(){
+ let panel=$('answer'),layer=$('answerLayer'),control=$('reveal'),on=panel.hidden;
+ panel.hidden=!on;layer.setAttribute('visibility',on?'visible':'hidden');control.textContent=on?'Lösung ausblenden':'Lösung anzeigen';control.setAttribute('aria-expanded',String(on))
+}
+function exercise(){
+let i=L(),z=work=s.tasks[i]??=makeTask(i),n=z.n,tx='',extra='',stop='',opts='',instructions='',mode='',data=z.items;
+gridStep=z.half?.5:1;scene={task:true};
+let bounds=i>=7?[-6,16,-5,10]:[0,24,0,16];if(i>=7)bounds=i===10?[-6,18,-5,12]:[-6,15,-5,10];
+if(i===2){mode='ink';tx='<h2>Wer fuhr wohin?</h2><p><b>Team A</b> fuhr vom linken Punkt zum rechten. <b>Team B</b> fuhr vom rechten Punkt zum linken.</p>'+note('Ergänzt beide blauen Linien mit dem Finger. Zeigt mit möglichst wenigen Strichen, in welche Richtung jedes Team gefahren ist. Verwendet keine Wörter oder Zahlen.')+'<p class="mini">Deckt diesen Text ab. Kann jemand nur an euren Zeichnungen erkennen, wo jedes Team losgefahren und wo es angekommen ist?</p>';instructions='Direkt auf die beiden Linien zeichnen';stop='Skizziert eure Zeichen. Woran erkennt man das Ende der Fahrt?'}
+if(i===3){mode='copy';let carPoint=anchorFor(data[0]),done=data.slice(1).some(([p])=>eq(p,carPoint));
+tx='<h2>Dieselbe Bewegung</h2><p><b>1.</b> Das blaue Auto soll genauso fahren wie der blaue Pfeil zeigt. Zieht den runden Anfang des Pfeils auf die Mitte des Autos.</p><p><b>2.</b> Zieht vom Original zwei weitere Kopien an andere Stellen im Gitter.</p>'+note('<b>3.</b> Vergleicht die Pfeile. Wo liegen ihre Anfangs- und Endpunkte? Wie lang sind sie? In welche Richtung zeigen die Spitzen?')+'<p class="mini">'+(done?'Eine Kopie startet am Auto. Wohin würde das Auto fahren?':'Der gestrichelte Ring markiert den Start des Autos.')+'</p>';instructions='Blau kopieren · Kopien zum Vergleichen verschieben';stop='Schreibt je einen Satz zu „Anders ist …“ und „Gleich bleibt …“. Was bedeutet das für die Bewegung?'}
+if(i===4){mode='move';tx='<h2>Wie viele Bewegungen?</h2>Welche Pfeile zeigen dieselbe Bewegung? Schreibt die passenden Buchstaben zusammen auf.'+note('Notiert zuerst eure Vermutung. Legt die Pfeile dann zum Prüfen übereinander.');instructions='Zieht an einem Pfeil, um ihn zu verschieben.';stop='Wann beschreiben zwei Pfeile dieselbe Verschiebung? Formuliert eine Regel.'}
+if(i===5||i===6){let [a,b,v]=commData(),j=z.part,who=['A','B','C'].slice(0,s.r?.ps.length||2),u=who[n%who.length],w=who[(n+1)%who.length];tx=tag('Durchgang '+(n+1))+'<h2>'+['Gerät vorbereiten','Person '+u,'Jetzt weitergeben','Person '+w,'Vergleicht selbst'][j]+'</h2>'+['Nur Person '+u+' schaut gleich aufs iPad. Person '+w+' schaut weg.',i===5?'Beschreibe die Bewegung mündlich. Rückfragen sind erlaubt.':'Schreibe genau einen Satz auf Papier. Rückfragen sind nicht erlaubt.','Die Bewegung ist verdeckt. Gebt das iPad an Person '+w+'.','Tippe auf den Endpunkt der beschriebenen Bewegung. Du kannst ihn noch korrigieren.','Legt eure Pfeile übereinander. Passt die Beschreibung? Wie könnt ihr sie verbessern?'][j]+(j!==3||z.res?big(['Bewegung anzeigen','Pfeil verdecken','Mein Spielfeld','Gemeinsam vergleichen','Rollen wechseln'][j],'commNext()'):'');mode=j===3?'end':j===4?'move':'none';if(j===4||j===0&&n>0)stop=i===5?'Welche Angaben waren wichtig?':'Vergleicht eure Sätze. Wie kurz kann die Beschreibung werden, ohne Information zu verlieren?';instructions=j===4?'Pfeile zum Prüfen verschieben':'Gemeinsam an einem Gerät'}
+if(i===7||i===8||i===9){let transfer=i===9,vs=[[4,-2],[-3,5],[0,-4],[2.5,1.5]],v=vs[n],a=[[2,5],[6,-1],[-3,7],[1.5,1]][n],b=add(a,v);
+z.base=a;z.target=b;z.v=v;gridStep=n===3?.5:1;
+mode=tool||'draw';tx=tag('Aufgabe '+(n+1)+' / 4')+'<h2>'+['Komponenten','Verbindungsvektor','Transfer'][i-7]+'</h2>';
+if(i===7){tx+=['Zeichne einen Pfeil zu '+vec(v)+'.','Bestimme die Komponenten des blauen Pfeils.','Jemand nennt für den blauen Pfeil '+vec([0,4])+'. Prüfe und begründe.','Zeichne '+vec(v)+'. Was ändert sich, wenn du nur die erste Komponente verdoppelst?'][n];if(n===1||n===2)data=[[a,b],...data]}
+if(i===8){tx+='Gegeben sind A'+coord(a)+' und B'+coord(b)+'. Bestimme die Verschiebung von A nach B ohne Abzählen.'+note('Trage dein Ergebnis an A an. Wo endet dein Pfeil?');mode='vector'}
+if(i===9)tx+=['Zeichne drei verschiedene Pfeile zum Vektor '+vec(v)+'.','Können zwei Pfeile mit verschiedenen Anfangs- und Endpunkten denselben Vektor darstellen? Begründe mit einer Zeichnung.','Prüfe mit einem Gegenbeispiel, ob gleich lange Pfeile immer denselben Vektor darstellen.','Verschiebe das Dreieck um '+vec(v)+'. Zeichne von jeder Ecke einen Pfeil Die App verbindet die Bildpunkte, sobald du an jeder Ecke einen Pfeil angesetzt hast.'][n];
+tx+=tools(switcher('Komponenten','labels')+switcher('Zerlegung','dec')+switcher('Pfeile','show'))+btn(n===3?'Zur ersten Aufgabe':'Nächste Aufgabe →','newEx()','full');instructions=mode==='vector'?'Komponenten eingeben oder Endpunkt antippen':'Anfang und Ende nacheinander antippen';stop=['Wie liest man beide Komponenten ab?','Wie rechnet ihr mit Anfangs- und Endpunkt?','Beschreibt einen Vektor ohne Begriffe aus dem Rennen.'][i-7];if(n===3)tx+=note('Das Raster rastet auch auf halben Einheiten ein.')}
+if(i===10){mode=tool||'draw';tx='<h2>Freies Untersuchen</h2>'+tools([['draw','Pfeil'],['point','Punkt'],['move','Verschieben'],['copy','Kopie'],['erase','Entfernen']].map(([k,t])=>btn(t,"selectTool('"+k+"')",mode===k?'sel':'')).join(''))+'<hr>'+tag('Ansicht')+tools(switcher('Achsen','ax')+switcher('Strecke','road')+switcher('Pfeilspitzen','show')+switcher('Komponenten','labels')+switcher('Zerlegung','dec')+switcher('½-Raster','half'))+replays()+btn('Fläche leeren','emptyLab()','full');instructions={draw:'Anfang und Ende antippen',point:'Punkt antippen',move:'Pfeil oder Punkt ziehen',copy:'Ziehen erzeugt eine Kopie',erase:'Objekt antippen'}[mode]}
+scene.mode=mode;
+if(i===8||i===10)tx+='<details '+(i===8?'open':'')+'><summary>Vektor eintragen</summary>'+(i===10?'<label>Start x, y</label>'+pair('a'):'')+'<label>Änderung in x und y</label>'+pair('v')+btn('Eintragen','enterVec()','full')+'</details>';
+if(z.road)bounds=[0,24,0,16];
+if(i>=7)for(let it of data)for(let p of it){bounds[0]=Math.min(bounds[0],Math.floor(p[0]));bounds[1]=Math.max(bounds[1],Math.ceil(p[0]));bounds[2]=Math.min(bounds[2],Math.floor(p[1]));bounds[3]=Math.max(bounds[3],Math.ceil(p[1]))}
+let h=field(z.road?(z.d||0):null,z.ax,bounds,i>=7&&i<=9);
+if(gridStep===.5||z.half)h+='<defs><pattern id="half" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M16 0V32M0 16H32" fill="none" stroke="#52766d" stroke-dasharray="2 4" opacity=".45"/></pattern></defs><rect x="-1600" y="-1600" width="3400" height="3700" fill="url(#half)"/>';if(i===2){for(let y of [5,12])h+=line([6,y-2],[18,y+2],'#355984',5)+dot([6,y-2],'#355984')+dot([18,y+2],'#355984')+txt([3,y],'Team '+(y===5?'B':'A'));for(let path of data)h+='<polyline fill="none" stroke="#dc4a22" stroke-width="4" points="'+path.map(xy).join(' ')+'"/>'}
+if(i===3){let cp=anchorFor(data[0]);h+=car(cp,1,sub(data[0][1],data[0][0]))+dot(cp,'#153e71',24,'none',2).replace('<circle','<circle stroke-dasharray="5 6"')+dot(cp,'white',4,'#173453',1)}
+if(i===5||i===6){let [a,b,v]=commData();if(z.part===1)h+=arrow(a,add(a,v),colors[0]);if(z.part===3)h+=dot(b,colors[1],9)+(z.res?arrow(b,z.res,colors[1]):'');if(z.part===0||z.part===2)h='<rect x="-32" y="-32" width="832" height="576" fill="#163f3e"/>'+txt([12,8],'Bewegung verdeckt','#cffa8b',25)}
+if(i===8)for(let [p,t] of [[z.base,'A'],[z.target,'B']])h+=dot(p,'#143c36')+txt(add(p,[0,.55]),t);
+if(i===9&&n===3)h+='<polygon points="0,512 128,512 32,416" fill="#74b79655" stroke="#217354" stroke-width="3"/>';
+if(i!==2)data.forEach(([a,b],j)=>{let c=i===4?'#166457':i===3&&j?'#dc5124':colors[(j+1)%3];if(b&&z.dec){let x=[b[0],a[1]];h+=line(a,x,'#a16228',2,'stroke-dasharray="6 4"')+line(x,b,'#167950',2,'stroke-dasharray="6 4"')}
+h+=b?(z.show?arrow(a,b,c,true):i===10?arrow(a,b,c,false):''):dot(a,c,6,c);if(i===4)h+=txt(add(a,[-.3,.4]),String.fromCharCode(65+j));if(z.labels&&b)h+=vectorLabel(a,b,c);if(!b)h+=txt(add(a,[0,.4]),coord(a))});
+if(i===9&&n===3){let ends=corners.map(p=>z.items.slice().reverse().find(([a])=>eq(a,p))?.[1]);if(ends.every(Boolean))h+=tri(ends,'#126259')}
+if(i===4||((i===5||i===6)&&z.part===4)||i>=7&&i<=9){
+ let solution=answerFor(i,z);h+='<g id="answerLayer" pointer-events="none" visibility="hidden">'+solution.fig+'</g>';
+ tx+='<button type="button" class="full reveal" id="reveal" aria-expanded="false" aria-controls="answer" onclick="toggleAnswer()">Lösung anzeigen</button><div id="answer" hidden><b>'+solution.title+'</b><p>'+solution.text+'</p>'+(solution.fig?'<small>Violett gestrichelt ist die Vergleichszeichnung. Eure eigene Zeichnung bleibt erhalten.</small>':'')+'</div>'
+}
+if(pending)h+=dot(pending,'#e56a32',11,'none');B.innerHTML=h;
+$('side').innerHTML=tx+(i<10?learningTip(i,n):'')+(msg?note(msg):'')+(stop?progressStop(stop):'');
+$('bar').innerHTML='<span class="sub">'+(pending?'Jetzt den Endpunkt wählen':instructions)+'</span>'+tools(btn('↶ Zurück','undo()')+(i!==10?btn('Aufgabe neu','resetTask()'):''))}
+function vectorLabel(a,b,c){let v=sub(b,a);return '<g transform="translate('+xy([(a[0]+b[0])/2+.85,(a[1]+b[1])/2+.8])+')"><rect x="-25" y="-22" width="50" height="44" rx="8" fill="white" opacity=".94"/><path d="M-14 -17q-10 17 0 34M14 -17q10 17 0 34" stroke="'+c+'" stroke-width="2" fill="none"/>'+txt([0,16.08],num(v[0]),c,13)+txt([0,15.56],num(v[1]),c,13)+'</g>'}
+function pair(id){return '<div class="row">'+[0,1].map(j=>'<input style="width:44%" inputmode="text" aria-label="'+id+' '+(j?'y':'x')+'" placeholder="'+(j?'y':'x')+'" id="'+id+j+'">').join('')+'</div>'}
+function enterVec(){let get=k=>[0,1].map(j=>{let v=$(k+j).value.trim().replace(',','.');return v?Number(v):NaN}),a=L()===8?work.base:get('a'),v=get('v'),b=add(a,v);if(![...a,...v,...b].every(x=>Number.isFinite(x)&&Math.abs(x)<=50))return popup('Gib in jedes Feld eine Zahl ein. Bleibt mit den Punkten und Komponenten zwischen −50 und 50.');snapshot();work.items.push([a,b]);render()}
+function emptyLab(){snapshot();work.items=[];work.rep=null;pending=null;render()}
+function races(){return [s.f,s.r,...s.archive].filter(r=>r?.log.length)}
+function replays(){let rs=races();if(!rs.length)return note('Nach einem Rennen könnt ihr hier einzelne Züge aufrufen.');let z=work,r=rs[z.rep];return '<hr>'+tag('Rennen untersuchen')+'<select aria-label="Rennen" onchange="replay(+this.value,1)"><option value="-1">Rennen wählen</option>'+rs.map((a,j)=>'<option value="'+j+'" '+(a===r?'selected':'')+'>'+names[a.d]+' · '+esc(a.ps[0].name)+' · '+a.log.length+' Züge</option>').join('')+'</select>'+(r?'<p class="mini">Zug '+z.pos+' / '+r.log.length+' · '+esc(r.ps[r.log[z.pos-1].i].name)+(r.log[z.pos-1].off?' · Abflug ins Gras':r.log[z.pos-1].recovery?' · Rückfahrt':'')+'</p><input type="range" min="1" max="'+r.log.length+'" value="'+z.pos+'" onchange="replay('+z.rep+',+this.value)" aria-label="Zug auswählen">'+tools(btn('◀','replay('+z.rep+','+Math.max(1,z.pos-1)+')')+btn('▶','replay('+z.rep+','+Math.min(r.log.length,z.pos+1)+')')+btn('Nur dieser Zug','replay('+z.rep+','+z.pos+',true)')):'')}
+function replay(j,k,one=false){if(j<0)return;let r=races()[j],z=s.tasks[10]??=makeTask(10);Object.assign(z,{rep:j,pos:k,d:r.d,road:true,items:r.log.slice(one?k-1:0,k).map(x=>[x.a,x.crash?x.a:x.b]),history:[]});clearUI();render()}
+function openReplay(){let r=s.m?s.f:s.r;s.m=2;replay(races().indexOf(r),r.log.length)}
+
+function position(e,step=gridStep){let p=B.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(B.getScreenCTM().inverse());return [q.x/32,16-q.y/32].map(x=>step?Math.round(x/step)*step:x)}
+function hit(p){let best=.62,j=-1;work.items.forEach(([a,b=a],i)=>{let [x,y]=sub(b,a),[u,v]=sub(p,a),f=Math.min(1,Math.max(0,(x*u+y*v)/(x*x+y*y||1))),d=Math.hypot(u-x*f,v-y*f);if(d<=best){j=i;best=d}});return j}
+B.onpointerdown=e=>{if(!e.isPrimary||!scene)return;e.preventDefault();B.setPointerCapture(e.pointerId);let p=position(e),q=position(e,0),m=scene.mode;drag={p,q,m};if(m==='ink'){snapshot();work.items.push([q])}if(['copy','move','erase'].includes(m)){let j=hit(q);if(j<0){drag=null;return}if(m==='copy'&&L()===3&&j>0){m='move';drag.m=m}snapshot();if(m==='erase'){work.items.splice(j,1);drag=null;return render()}drag.item=clone(work.items[j]);drag.index=m==='copy'?work.items.push(clone(drag.item))-1:j}}
+B.onpointermove=e=>{if(!drag||!e.isPrimary)return;let d=drag;if(d.m==='ink'){last(work.items).push(position(e,0));exercise()}if(d.item){let delta=sub(position(e),d.p),out=d.item.map(x=>add(x,delta));if(out.every(([x,y])=>x>=view[0]+1&&x<=view[1]-1&&y>=view[2]+1&&y<=view[3]-1)){work.items[d.index]=out;exercise()}}}
+B.onpointercancel=()=>{if(drag?.item||drag?.m==='ink')undo();drag=null}
+B.onpointerup=e=>{if(!drag||!e.isPrimary)return;let d=drag,p=position(e);drag=null;if(scene.race)return raceTap(p);let z=work;if(p[0]<view[0]||p[0]>view[1]||p[1]<view[2]||p[1]>view[3])return;if(d.m==='draw'){if(!pending)pending=p;else{snapshot();z.items.push([pending,p]);pending=null}}if(d.m==='point'){snapshot();z.items.push([p])}if(d.m==='end')z.res=p;if(d.m==='vector'){snapshot();z.items.push([z.base,p])}if(d.m==='copy'&&eq(z.items[d.index][0],d.item[0]))z.items.pop();render()}
+function render(){scene=null;gridStep=1;let i=L(),m=s.m;
+$('nav').innerHTML=modes.map((t,j)=>btn(t,'mode('+j+')',m===j?'on':'')).join('');
+$('top').innerHTML='<h1>'+(m?modes[m]:titles[i])+'</h1>'+row(!m?btn('↻ Station neu','askReset()')+btn('☰  Station '+(i+1)+' / 10','pathMenu()')+(i===1&&!s.r?.end?btn('Weiter →','gotoL(2)'):''):m===1?btn('Neues Rennen','setup()','prime'):btn('Werkstatt zurücksetzen','resetTask()'));
+if(m===1||i===1){let r=m===1?s.f:s.r;if(r)showRace(r);else{B.innerHTML=field(s.prefs.d)+car(add(startOf(s.prefs.d),[0,-1]),0)+car(add(startOf(s.prefs.d),[0,1]),1);$('bar').innerHTML='Vorschau · '+names[s.prefs.d];$('side').innerHTML=tag('2–3 Personen · 1 iPad')+'<h2>Startaufstellung</h2><p>Jede Person hat ein Auto. Zieht abwechselnd und erreicht das Ziel in möglichst wenigen Zügen.</p>'+big('Rennen einrichten','setup()')+(m?'':note('Spielt ein bis zwei Rennen. Haltet das iPad so, dass ihr alle die Strecke seht.'))}}
+else if(!i)tutorial();else exercise();save()}
+render()
+</script></html>
